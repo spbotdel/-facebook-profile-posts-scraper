@@ -5,9 +5,17 @@
 [![AI agents](https://img.shields.io/badge/AI%20agents-MCP%20ready-6f42c1)](https://docs.apify.com/integrations/mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Scrape **latest or historical posts from public Facebook personal profiles** into clean, agent-ready JSON. Get post text, Facebook publication timestamps, stable post IDs and URLs, authors, engagement counters, best-effort video metadata, and **all recoverable photo URLs**, including photos hidden behind Facebook `+N` album grids.
+**Facebook profile scraper that returns every recoverable photo URL in the same row as the post**, including photos hidden behind Facebook's `+N` album overlay. It reads public personal profiles only, needs no Facebook login or cookies, and outputs clean JSON with post text, publication timestamps, stable post IDs and URLs, authors, engagement counters and best-effort video metadata.
 
-> **One paid result = one public Facebook profile post.** Expanded photo URLs are included in the same dataset row and the same per-post price. No Facebook account, cookies, credentials, or browser session are required from the user.
+| What you get | Feed-only scraper | This Actor |
+| --- | --- | --- |
+| Photos | 4-5 preview images plus a `+N` count | Every recoverable photo URL in the same row as the post |
+| Diagnostics | Often a bare count | `media_preview_count`, `media_final_count` and the declared-album check on every row |
+| Coverage | Unclear when a run stops early | `coverage_status` per row and `coverageStatus` per profile in `SUMMARY` |
+
+**From $4.99 per 1,000 posts on Free/Bronze, $2.99 on Gold and above. Photos are included, with no per-photo fee.** One paid result is one profile post. See [Pricing](#pricing).
+
+Limits: public profiles only, Facebook CDN photo URLs can expire, and Facebook sometimes hides media from logged-out visitors.
 
 **Agent Skill:** use the [facebook-intelligence skill](https://github.com/spbotdel/facebook-intelligence-skill) to route requests across all four spbotdel Facebook Actors through Apify MCP.
 
@@ -533,7 +541,9 @@ Facebook CDN links can be signed or temporary. Download lawful media soon after 
 
 ## Pricing
 
-The Store price is **$4.99 per 1,000 returned Facebook profile posts**. Platform usage is included under the current Store pricing configuration.
+<!-- prices: live API 2026-11-27, GOLD+ decrease applied 2026-11-27 -->
+
+The Store price is **$4.99 per 1,000 returned Facebook profile posts** on Free/Bronze, Silver `$4.74`, Gold/Platinum/Diamond `$2.99`. Platform usage is included under the current Store pricing configuration.
 
 Apify also displays a tiny synthetic Actor-start event. The main billable event is one dataset post result.
 
@@ -567,7 +577,7 @@ No. It is built for personal profile **posts** only. It does not collect bio, em
 
 ### How much does it cost to scrape Facebook profile posts?
 
-FREE and BRONZE cost 4.99 USD per 1,000 posts, Silver 4.74 and Gold or higher 4.49. A run also has a 0.00005 USD start event and a 0.02 USD minimum charge cap. You are billed per post returned, not per profile; 10,000 posts cost about 49.90 USD at the FREE/BRONZE rate plus the start event.
+FREE and BRONZE cost 4.99 USD per 1,000 posts, Silver 4.74 and Gold or higher 2.99. A run also has a 0.00005 USD start event and a 0.02 USD minimum charge cap. You are billed per post returned, not per profile; 10,000 posts cost about 49.90 USD at the FREE/BRONZE rate plus the start event.
 
 ### How many posts can I get in one run?
 
