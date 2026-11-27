@@ -629,9 +629,13 @@ Use the Actor only for lawful collection of content Facebook exposes publicly. R
 | [Historical Facebook profile backfill](https://apify.com/spbotdel/facebook-profile-posts-all-photos-scraper/examples/historical-facebook-profile-backfill) | Older public posts with cursor continuation. |
 | [Monitor multiple public Facebook profiles](https://apify.com/spbotdel/facebook-profile-posts-all-photos-scraper/examples/monitor-multiple-public-facebook-profiles) | Isolated collection from several profiles. |
 
-### Related Actor
+### Related Actors
 
-Need posts from public Facebook groups instead? Use [Facebook Group Posts & All Photos Scraper](https://apify.com/spbotdel/facebook-group-posts-all-photos-scraper).
+| Need | Actor |
+| --- | --- |
+| Posts and all recoverable photos from public Facebook groups | [Facebook Group Posts & All Photos Scraper](https://apify.com/spbotdel/facebook-group-posts-all-photos-scraper) |
+| Group, page or profile posts together with comments and replies | [Facebook Posts & Comments Scraper](https://apify.com/spbotdel/facebook-group-posts-comments-scraper) |
+| Comments and reply threads for post URLs you already have | [Facebook Post Comments Scraper](https://apify.com/spbotdel/facebook-comments-scraper) |
 
 ### Documentation
 
